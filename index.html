@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IN8 Brand Framework — Project 100CR</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', system-ui, sans-serif; background: #000; color: #fff; }
+        
+        .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+        
+        /* Header */
+        .header { border-bottom: 1px solid #1f2937; padding: 48px 0; text-align: center; }
+        .header .subtitle { font-size: 11px; letter-spacing: 4px; color: #6b7280; text-transform: uppercase; margin-bottom: 8px; }
+        .header .logo { font-size: 72px; font-weight: 900; letter-spacing: -3px; }
+        .header .logo span { background: linear-gradient(135deg, #0EA5E9, #D946EF, #F97316); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .header .tagline { font-size: 18px; color: #9ca3af; margin-top: 8px; letter-spacing: 1px; }
+        .header .pills { display: flex; justify-content: center; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+        .header .pill { padding: 4px 14px; border-radius: 50px; font-size: 11px; border: 1px solid #374151; color: #9ca3af; }
+        
+        /* Brand DNA */
+        .dna-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 40px 0; }
+        .dna-card { border: 1px solid #1f2937; border-radius: 14px; padding: 24px; text-align: center; }
+        .dna-card .icon { font-size: 24px; margin-bottom: 10px; }
+        .dna-card .title { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+        .dna-card .desc { font-size: 11px; color: #6b7280; line-height: 1.6; }
+        
+        /* Section title */
+        .section-title { font-size: 11px; letter-spacing: 4px; color: #6b7280; text-transform: uppercase; margin-bottom: 16px; }
+        
+        /* Phase tabs */
+        .phase-tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+        .phase-tab { padding: 10px 18px; border-radius: 10px; font-size: 13px; font-weight: 600; border: 1px solid #374151; color: #9ca3af; cursor: pointer; background: transparent; transition: all 0.2s; }
+        .phase-tab:hover { border-color: #6b7280; }
+        .phase-tab.active-blue { background: #0EA5E9; border-color: #0EA5E9; color: #fff; }
+        .phase-tab.active-purple { background: #D946EF; border-color: #D946EF; color: #fff; }
+        .phase-tab.active-orange { background: #F97316; border-color: #F97316; color: #fff; }
+        .phase-tab.active-green { background: #10B981; border-color: #10B981; color: #fff; }
+        
+        /* Phase content */
+        .phase-box { border: 1px solid #1f2937; border-radius: 16px; overflow: hidden; background: #0a0a0a; margin-bottom: 40px; }
+        .phase-header { padding: 18px 24px; border-bottom: 1px solid #1f2937; display: flex; align-items: center; justify-content: space-between; }
+        .phase-header .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; margin-right: 12px; }
+        .phase-header .name { font-weight: 700; font-size: 17px; }
+        .phase-header .badge { font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 50px; color: #fff; }
+        .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+        .product-card { padding: 24px; border-right: 1px solid #1f2937; transition: background 0.2s; }
+        .product-card:last-child { border-right: none; }
+        .product-card:hover { background: #111827; }
+        .product-card .pname { font-size: 17px; font-weight: 900; margin-bottom: 4px; }
+        .product-card .pdesc { font-size: 13px; color: #9ca3af; margin-bottom: 12px; }
+        .product-card .pdetail { font-size: 11px; color: #6b7280; margin-bottom: 14px; line-height: 1.5; }
+        .product-card .pbottom { display: flex; align-items: center; justify-content: space-between; }
+        .product-card .ptemplate { font-size: 11px; padding: 3px 8px; border-radius: 6px; font-weight: 500; }
+        .product-card .pprice { font-size: 14px; font-weight: 700; }
+        
+        /* Revenue */
+        .revenue-box { border: 1px solid #1f2937; border-radius: 16px; padding: 28px; background: #0a0a0a; margin-bottom: 24px; }
+        .revenue-row { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+        .revenue-row:last-child { margin-bottom: 0; }
+        .revenue-row .year { font-size: 13px; font-weight: 700; color: #9ca3af; width: 30px; }
+        .revenue-row .bar-bg { flex: 1; height: 32px; border-radius: 8px; background: #111827; overflow: hidden; }
+        .revenue-row .bar-fill { height: 100%; border-radius: 8px; display: flex; align-items: center; padding-left: 12px; transition: width 0.5s; }
+        .revenue-row .bar-fill span { font-size: 12px; font-weight: 700; white-space: nowrap; }
+        .revenue-legend { display: flex; justify-content: space-between; margin-top: 18px; padding-top: 18px; border-top: 1px solid #1f2937; }
+        .revenue-legend .leg-item { display: flex; align-items: center; gap: 6px; }
+        .revenue-legend .leg-dot { width: 8px; height: 8px; border-radius: 50%; }
+        .revenue-legend .leg-text { font-size: 11px; color: #6b7280; }
+        
+        /* Timeline */
+        .timeline-box { border: 1px solid #1f2937; border-radius: 16px; padding: 28px; background: #0a0a0a; margin-bottom: 24px; }
+        .timeline-item { position: relative; padding-left: 40px; padding-bottom: 28px; }
+        .timeline-item:last-child { padding-bottom: 0; }
+        .timeline-item::before { content: ''; position: absolute; left: 14px; top: 0; bottom: 0; width: 1px; background: #1f2937; }
+        .timeline-item:last-child::before { display: none; }
+        .timeline-dot { position: absolute; left: 9px; top: 3px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid; background: #000; }
+        .timeline-phase { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+        .timeline-phase .status { font-size: 11px; color: #6b7280; font-weight: 400; margin-left: 8px; }
+        .timeline-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+        .timeline-pill { font-size: 11px; padding: 5px 14px; border-radius: 50px; border: 1px solid; font-weight: 500; }
+        
+        /* Template Map */
+        .template-box { border: 1px solid #1f2937; border-radius: 16px; padding: 28px; background: #0a0a0a; margin-bottom: 24px; }
+        .template-row { display: flex; align-items: center; justify-content: space-between; padding: 14px; border-radius: 10px; border: 1px solid #1f2937; margin-bottom: 10px; transition: border-color 0.2s; }
+        .template-row:hover { border-color: #374151; }
+        .template-row:last-child { margin-bottom: 0; }
+        .template-left { display: flex; align-items: center; gap: 10px; }
+        .template-left .tdot { width: 8px; height: 8px; border-radius: 50%; }
+        .template-left .tname { font-size: 14px; font-weight: 700; }
+        .template-mid { font-size: 11px; color: #4b5563; }
+        .template-right { display: flex; align-items: center; gap: 12px; }
+        .template-right .tusname { font-size: 14px; font-weight: 500; color: #9ca3af; }
+        .template-right .trev { font-size: 11px; color: #6b7280; }
+        
+        /* Footer */
+        .footer { border-top: 1px solid #1f2937; padding: 48px 0; text-align: center; }
+        .footer .logo { font-size: 40px; font-weight: 900; letter-spacing: -2px; margin-bottom: 8px; }
+        .footer .logo span { background: linear-gradient(135deg, #0EA5E9, #D946EF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .footer .tagline { font-size: 13px; color: #6b7280; margin-bottom: 16px; }
+        .footer .credit { font-size: 11px; color: #374151; }
+        
+        .hidden { display: none; }
+        
+        @media (max-width: 700px) {
+            .dna-grid { grid-template-columns: 1fr; }
+            .products-grid { grid-template-columns: 1fr; }
+            .product-card { border-right: none; border-bottom: 1px solid #1f2937; }
+            .product-card:last-child { border-bottom: none; }
+            .revenue-legend { flex-wrap: wrap; gap: 10px; }
+            .template-mid { display: none; }
+            .header .logo { font-size: 56px; }
+        }
+    </style>
+</head>
+<body>
+ 
+    <!-- Header -->
+    <div class="header">
+        <div class="container">
+            <div class="subtitle">Project 100CR presents</div>
+            <div class="logo">IN<span>8</span></div>
+            <div class="tagline">It's already in you.</div>
+            <div class="pills">
+                <span class="pill">INNATE</span>
+                <span class="pill">INFINITE</span>
+                <span class="pill">IN∞</span>
+            </div>
+        </div>
+    </div>
+ 
+    <!-- Brand DNA -->
+    <div class="container">
+        <div class="dna-grid">
+            <div class="dna-card">
+                <div class="icon">🧬</div>
+                <div class="title">PHILOSOPHY</div>
+                <div class="desc">Your body already knows what it needs. We just deliver the right inputs.</div>
+            </div>
+            <div class="dna-card">
+                <div class="icon">🎯</div>
+                <div class="title">STRATEGY</div>
+                <div class="desc">Copy-paste the most successful US brands. Templatise for India. Dominate.</div>
+            </div>
+            <div class="dna-card">
+                <div class="icon">💰</div>
+                <div class="title">MISSION</div>
+                <div class="desc">₹100 Crore revenue. India's #1 better-for-you wellness brand.</div>
+            </div>
+        </div>
+    </div>
+ 
+    <!-- Brand Architecture -->
+    <div class="container" style="padding-bottom: 16px;">
+        <div class="section-title">Brand Architecture</div>
+        <div class="phase-tabs">
+            <button class="phase-tab active-blue" onclick="showPhase(1)">Phase 1: BEVERAGES</button>
+            <button class="phase-tab" onclick="showPhase(2)">Phase 2: SKINCARE</button>
+            <button class="phase-tab" onclick="showPhase(3)">Phase 3: PERFORMANCE</button>
+            <button class="phase-tab" onclick="showPhase(4)">Phase 4: DAILY WELLNESS</button>
+        </div>
+ 
+        <!-- Phase 1 -->
+        <div id="phase-1" class="phase-box">
+            <div class="phase-header">
+                <div><span class="dot" style="background:#0EA5E9;"></span><span class="name">BEVERAGES</span></div>
+                <span class="badge" style="background:#0EA5E9;">LAUNCH PHASE</span>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="pname" style="color:#0EA5E9;">IN8 HYDRATE</div>
+                    <div class="pdesc">Electrolyte Sticks</div>
+                    <div class="pdetail">1000mg Electrolytes · Zero Sugar · Stevia</div>
+                    <div class="pbottom">
+                        <span class="ptemplate" style="background:rgba(14,165,233,0.15);color:#0EA5E9;">LMNT Clone</span>
+                        <span class="pprice">₹25/stick</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="pname" style="color:#0EA5E9;">IN8 GUT</div>
+                    <div class="pdesc">Prebiotic Soda</div>
+                    <div class="pdetail">7g Fiber · Sparkling · &lt;30 cal</div>
+                    <div class="pbottom">
+                        <span class="ptemplate" style="background:rgba(14,165,233,0.15);color:#0EA5E9;">Olipop Clone</span>
+                        <span class="pprice">₹69/can</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="pname" style="color:#0EA5E9;">IN8 PROTEIN</div>
+                    <div class="pdesc">RTD Protein</div>
+                    <div class="pdetail">20g Protein · Gut Absorb™ · Enzymes</div>
+                    <div class="pbottom">
+                        <span class="ptemplate" style="background:rgba(14,165,233,0.15);color:#0EA5E9;">Core Power Clone</span>
+                        <span class="pprice">₹89/tetra</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+ 
+        <!-- Phase 2 -->
+        <div id="phase-2" class="phase-box hidden">
+            <div class="phase-header">
+                <div><span class="dot" style="background:#D946EF;"></span><span class="name">SKINCARE</span></div>
+                <span class="badge" style="background:#D946EF;">YEAR 2-3</span>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="pname" style="color:#D946EF;">IN8 GLOW</div>
+                    <div class="pdesc">Vitamin C Serum</div>
+                    <div class="pdetail">20% Vit C · Hyaluronic Acid · Niacinamide</div>
+                    <div class="pbottom">
+                        <span class="ptemplate" style="background:rgba(217,70,239,0.15);color:#D946EF;">The Ordinary Clone</span>
+                        <span class="pprice">₹499</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="pname" style="color:#D946EF;">IN8 CLEAR</div>
+                    <div class="pdesc">Gentle Cleanser</div>
+                    <div class="pdetail">Niacinamide · Prebiotic · Ceramides</div>
+                    <div class="pbottom">
+                        <span class="ptemplate" style="background:rgba(217,70,239,0.15);color:#D946EF;">CeraVe Clone</span>
+                        <span class="pprice">₹349</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="pname" style="color:#D946EF;">IN8 SHIELD</div>
+                    <div class="pdesc">Sunscreen SPF 50</div>
+                    <div class="pdetail">Lightweight · No White Cast · PA++++</div>
+                    <div class="pbottom">
+                        <span class="ptemplate" style="background:rgba(217,70,239,0.15);color:#D946EF;">Minimalist Clone</span>
+                        <span class="pprice">₹449</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+ 
+        <!-- Phase 3 -->
+        <div id="phase-3" class="phase-box hidden">
+            <div class="phase-header">
+                <div><span class="dot" style="background:#F97316;"></span><span class="name">PERFORMANCE</span></div>
+                <span class="badge" style="background:#F97316;">YEAR 3-4</span>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="pname" style="color:#F97316;">IN8 PRE</div>
+                    <div class="pdesc">Pre-Workout</div>
+                    <div class="pdetail">200mg Caffeine · L-Citrulline · Beta Alanine</div>
+                    <div class="pbottom">
+                        <span class="ptemplate" style="background:rgba(249,115,22,0.15);color:#F97316;">C4 Clone</span>
+                        <span class="pprice">₹45/stick</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="pname" style="color:#F97316;">IN8 RECOVER</div>
+                    <div class="pdesc">Post-Workout</div>
+                    <div class="pdetail">BCAAs · Glutamine · Electrolytes</div>
+                    <div class="pbottom">
+                        <span class="ptemplate" style="background:rgba(249,115,22,0.15);color:#F97316;">Xtend Clone</span>
+                        <span class="pprice">₹40/stick</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="pname" style="color:#F97316;">IN8 FOCUS</div>
+                    <div class="pdesc">Nootropic Drink</div>
+                    <div class="pdetail">L-Theanine · Lion's Mane · Alpha GPC</div>
+                    <div class="pbottom">
+                        <span class="ptemplate" style="background:rgba(249,115,22,0.15);color:#F97316;">Mud/WTR Clone</span>
+                        <span class="pprice">₹55/stick</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+ 
+        <!-- Phase 4 -->
+        <div id="phase-4" class="phase-box hidden">
+            <div class="phase-header">
+                <div><span class="dot" style="background:#10B981;"></span><span class="name">DAILY WELLNESS</span></div>
+                <span class="badge" style="background:#10B981;">YEAR 4-5</span>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="pname" style="color:#10B981;">IN8 SLEEP</div>
+                    <div class="pdesc">Sleep Formula</div>
+                    <div class="pdetail">Magnesium Glycinate · L-Theanine · Apigenin</div>
+                    <div class="pbottom">
+                        <span class="ptemplate" style="background:rgba(16,185,129,0.15);color:#10B981;">Beam Clone</span>
+                        <span class="pprice">₹35/stick</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="pname" style="color:#10B981;">IN8 GREENS</div>
+                    <div class="pdesc">Superfoods Powder</div>
+                    <div class="pdetail">30+ Superfoods · Probiotics · Adaptogens</div>
+                    <div class="pbottom">
+                        <span class="ptemplate" style="background:rgba(16,185,129,0.15);color:#10B981;">AG1 Clone</span>
+                        <span class="pprice">₹99/serving</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="pname" style="color:#10B981;">IN8 MULTI</div>
+                    <div class="pdesc">Daily Multivitamin</div>
+                    <div class="pdetail">22 Essential Vitamins & Minerals</div>
+                    <div class="pbottom">
+                        <span class="ptemplate" style="background:rgba(16,185,129,0.15);color:#10B981;">Ritual Clone</span>
+                        <span class="pprice">₹30/day</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+ 
+    <!-- Revenue Roadmap -->
+    <div class="container">
+        <div class="section-title">Revenue Roadmap</div>
+        <div class="revenue-box">
+            <div class="revenue-row">
+                <div class="year">Y1</div>
+                <div class="bar-bg"><div class="bar-fill" style="width:8%;background:linear-gradient(90deg,#0EA5E9,#0EA5E9);"><span>₹5 Cr</span></div></div>
+            </div>
+            <div class="revenue-row">
+                <div class="year">Y2</div>
+                <div class="bar-bg"><div class="bar-fill" style="width:20%;background:linear-gradient(90deg,#0EA5E9,#0EA5E9);"><span>₹25 Cr</span></div></div>
+            </div>
+            <div class="revenue-row">
+                <div class="year">Y3</div>
+                <div class="bar-bg"><div class="bar-fill" style="width:40%;background:linear-gradient(90deg,#0EA5E9,#D946EF);"><span>₹60 Cr</span></div></div>
+            </div>
+            <div class="revenue-row">
+                <div class="year">Y4</div>
+                <div class="bar-bg"><div class="bar-fill" style="width:65%;background:linear-gradient(90deg,#0EA5E9,#D946EF,#F97316);"><span>₹100 Cr</span></div></div>
+            </div>
+            <div class="revenue-row">
+                <div class="year">Y5</div>
+                <div class="bar-bg"><div class="bar-fill" style="width:100%;background:linear-gradient(90deg,#0EA5E9,#D946EF,#F97316,#10B981);"><span>₹200 Cr</span></div></div>
+            </div>
+            <div class="revenue-legend">
+                <div class="leg-item"><div class="leg-dot" style="background:#0EA5E9;"></div><span class="leg-text">Beverages</span></div>
+                <div class="leg-item"><div class="leg-dot" style="background:#D946EF;"></div><span class="leg-text">+ Skincare</span></div>
+                <div class="leg-item"><div class="leg-dot" style="background:#F97316;"></div><span class="leg-text">+ Performance</span></div>
+                <div class="leg-item"><div class="leg-dot" style="background:#10B981;"></div><span class="leg-text">+ Wellness</span></div>
+            </div>
+        </div>
+    </div>
+ 
+    <!-- Launch Timeline -->
+    <div class="container">
+        <div class="section-title">Launch Timeline</div>
+        <div class="timeline-box">
+            <div class="timeline-item">
+                <div class="timeline-dot" style="border-color:#0EA5E9;"></div>
+                <div class="timeline-phase" style="color:#0EA5E9;">PHASE 1 <span class="status">— LAUNCH PHASE</span></div>
+                <div class="timeline-pills">
+                    <span class="timeline-pill" style="border-color:rgba(14,165,233,0.4);color:#0EA5E9;background:rgba(14,165,233,0.07);">IN8 HYDRATE</span>
+                    <span class="timeline-pill" style="border-color:rgba(14,165,233,0.4);color:#0EA5E9;background:rgba(14,165,233,0.07);">IN8 GUT</span>
+                    <span class="timeline-pill" style="border-color:rgba(14,165,233,0.4);color:#0EA5E9;background:rgba(14,165,233,0.07);">IN8 PROTEIN</span>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot" style="border-color:#D946EF;"></div>
+                <div class="timeline-phase" style="color:#D946EF;">PHASE 2 <span class="status">— YEAR 2-3</span></div>
+                <div class="timeline-pills">
+                    <span class="timeline-pill" style="border-color:rgba(217,70,239,0.4);color:#D946EF;background:rgba(217,70,239,0.07);">IN8 GLOW</span>
+                    <span class="timeline-pill" style="border-color:rgba(217,70,239,0.4);color:#D946EF;background:rgba(217,70,239,0.07);">IN8 CLEAR</span>
+                    <span class="timeline-pill" style="border-color:rgba(217,70,239,0.4);color:#D946EF;background:rgba(217,70,239,0.07);">IN8 SHIELD</span>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot" style="border-color:#F97316;"></div>
+                <div class="timeline-phase" style="color:#F97316;">PHASE 3 <span class="status">— YEAR 3-4</span></div>
+                <div class="timeline-pills">
+                    <span class="timeline-pill" style="border-color:rgba(249,115,22,0.4);color:#F97316;background:rgba(249,115,22,0.07);">IN8 PRE</span>
+                    <span class="timeline-pill" style="border-color:rgba(249,115,22,0.4);color:#F97316;background:rgba(249,115,22,0.07);">IN8 RECOVER</span>
+                    <span class="timeline-pill" style="border-color:rgba(249,115,22,0.4);color:#F97316;background:rgba(249,115,22,0.07);">IN8 FOCUS</span>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot" style="border-color:#10B981;"></div>
+                <div class="timeline-phase" style="color:#10B981;">PHASE 4 <span class="status">— YEAR 4-5</span></div>
+                <div class="timeline-pills">
+                    <span class="timeline-pill" style="border-color:rgba(16,185,129,0.4);color:#10B981;background:rgba(16,185,129,0.07);">IN8 SLEEP</span>
+                    <span class="timeline-pill" style="border-color:rgba(16,185,129,0.4);color:#10B981;background:rgba(16,185,129,0.07);">IN8 GREENS</span>
+                    <span class="timeline-pill" style="border-color:rgba(16,185,129,0.4);color:#10B981;background:rgba(16,185,129,0.07);">IN8 MULTI</span>
+                </div>
+            </div>
+        </div>
+    </div>
+ 
+    <!-- Template Map -->
+    <div class="container">
+        <div class="section-title">Copy-Paste Template Map</div>
+        <div class="template-box">
+            <div class="template-row">
+                <div class="template-left"><div class="tdot" style="background:#0EA5E9;"></div><span class="tname">IN8 HYDRATE</span></div>
+                <div class="template-mid">← templates from →</div>
+                <div class="template-right"><span class="tusname">LMNT</span><span class="trev">$250M+</span></div>
+            </div>
+            <div class="template-row">
+                <div class="template-left"><div class="tdot" style="background:#0EA5E9;"></div><span class="tname">IN8 GUT</span></div>
+                <div class="template-mid">← templates from →</div>
+                <div class="template-right"><span class="tusname">OLIPOP</span><span class="trev">$400M+</span></div>
+            </div>
+            <div class="template-row">
+                <div class="template-left"><div class="tdot" style="background:#0EA5E9;"></div><span class="tname">IN8 PROTEIN</span></div>
+                <div class="template-mid">← templates from →</div>
+                <div class="template-right"><span class="tusname">CORE POWER</span><span class="trev">$500M+</span></div>
+            </div>
+            <div class="template-row">
+                <div class="template-left"><div class="tdot" style="background:#D946EF;"></div><span class="tname">IN8 GLOW</span></div>
+                <div class="template-mid">← templates from →</div>
+                <div class="template-right"><span class="tusname">THE ORDINARY</span><span class="trev">$1B+</span></div>
+            </div>
+            <div class="template-row">
+                <div class="template-left"><div class="tdot" style="background:#F97316;"></div><span class="tname">IN8 PRE</span></div>
+                <div class="template-mid">← templates from →</div>
+                <div class="template-right"><span class="tusname">C4 ENERGY</span><span class="trev">$350M+</span></div>
+            </div>
+            <div class="template-row">
+                <div class="template-left"><div class="tdot" style="background:#10B981;"></div><span class="tname">IN8 GREENS</span></div>
+                <div class="template-mid">← templates from →</div>
+                <div class="template-right"><span class="tusname">AG1</span><span class="trev">$600M+</span></div>
+            </div>
+        </div>
+    </div>
+ 
+    <!-- Footer -->
+    <div class="footer">
+        <div class="container">
+            <div class="logo">IN<span>∞</span></div>
+            <div class="tagline">INNATE · INFINITE · IN YOU</div>
+            <div class="credit">Project 100CR · Confidential Brand Framework · 2025</div>
+        </div>
+    </div>
+ 
+    <script>
+        function showPhase(n) {
+            const colors = { 1: 'active-blue', 2: 'active-purple', 3: 'active-orange', 4: 'active-green' };
+            document.querySelectorAll('.phase-tab').forEach(t => { t.className = 'phase-tab'; });
+            document.querySelectorAll('.phase-tab')[n - 1].classList.add(colors[n]);
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById('phase-' + i).classList.toggle('hidden', i !== n);
+            }
+        }
+    </script>
+ 
+</body>
+</html>
